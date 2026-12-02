@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reptiles de Oaxaca | Museo Inmersivo</title>
+
+    <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+
+    <script src="js/museo.js"></script>
+
+    <style>
+
+        body {
+            margin: 0;
+            background: #17251d;
+            font-family: Arial, sans-serif;
+        }
+
+        #welcome {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(12, 24, 17, 0.96);
+            color: #f5efdf;
+        }
+
+        .welcome-card {
+            width: min(480px, 82%);
+            padding: 35px;
+            border: 1px solid #7f9c72;
+            border-radius: 18px;
+            background: #21382a;
+            text-align: center;
+        }
+
+        .eyebrow {
+            color: #a8c49a;
+            font-size: 12px;
+            letter-spacing: 4px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin: 16px 0 8px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: normal;
+            color: #bfd1b0;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        button {
+            background: #c3d4a8;
+            color: #18251e;
+            padding: 15px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e0eacb;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Pantalla de bienvenida -->
+
+    <div id="welcome">
+
+        <div class="welcome-card">
+
+            <div class="eyebrow">
+                MICROMUSEO INMERSIVO
+            </div>
+
+            <h1>REPTILES DE OAXACA</h1>
+
+            <h2>Entre montañas y valles</h2>
+
+            <p>
+                Descubre tres especies que habitan
+                los bosques y regiones secas de Oaxaca.
+            </p>
+
+            <p>
+                Selecciona cada reptil para conocerlo.
+                Puedes utilizar el ratón o los
+                controladores de realidad virtual.
+            </p>
+
+            <button id="enterButton">
+                Iniciar experiencia
+            </button>
+
+            <p style="font-size: 12px; color: #b2c3aa;">
+                CONOCER · RESPETAR · PROTEGER
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <a-scene
+        museo
+        background="color: #18251e"
+        renderer="antialias: true; colorManagement: true"
+        xr-mode-ui="enabled: true">
+
+        <!-- Recursos -->
+
+        <a-assets timeout="15000">
+
+            <a-asset-item
+                id="dragon"
+                src="assets/models/dragoncito_oaxaqueno.glb">
+            </a-asset-item>
+
+            <a-asset-item
+                id="snake"
+                src="assets/models/cascabel_enana.glb">
+            </a-asset-item>
+
+            <a-asset-item
+                id="horn"
+                src="assets/models/lagartija_cornuda.glb">
+            </a-asset-item>
+
+        </a-assets>
+
+
+        <!-- Iluminación general -->
+
+        <a-entity
+            light="type: ambient; intensity: 1.1; color: #fff5e7">
+        </a-entity>
+
+        <a-entity
+            position="-2 5 2"
+            light="type: directional; intensity: 1.2; color: #fff0d5">
+        </a-entity>
+
+
+        <!-- Sala del museo -->
+
+        <a-entity id="room"></a-entity>
+
+
+        <!-- Visitante -->
+
+        <a-entity id="rig">
+
+            <a-camera
+                position="0 1.6 0"
+                wasd-controls-enabled="false"
+                look-controls="pointerLockEnabled: false">
+
+                <a-entity
+                    cursor="rayOrigin: mouse"
+                    raycaster="objects: .clickable">
+                </a-entity>
+
+            </a-camera>
+
+            <a-entity
+                laser-controls="hand: left"
+                raycaster="objects: .clickable; far: 15"
+                line="color: #d3ebac">
+            </a-entity>
+
+            <a-entity
+                laser-controls="hand: right"
+                raycaster="objects: .clickable; far: 15"
+                line="color: #d3ebac">
+            </a-entity>
+
+        </a-entity>
+
+    </a-scene>
+
+</body>
+
+</html>
